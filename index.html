@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Настройка монтажа</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root {
+  --bg: #f3f4f6; --card: #ffffff; --text: #14171a; --muted: #6b7280; --line: #e5e7eb;
+  --accent: #2563eb; --accent-text: #ffffff; --chip: #eef0f3;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0f1115; --card: #1a1d23; --text: #f3f4f6; --muted: #9aa1ad; --line: #2a2e36; --accent: #4f8cff; --chip: #262a32; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.4 -apple-system, "SF Pro Text", system-ui, sans-serif;
+  padding: 16px 16px 96px; max-width: 520px; margin-inline: auto; }
+h1 { font-size: 20px; margin: 4px 0 14px; }
+.card { background: var(--card); border-radius: 16px; padding: 14px 16px; margin-bottom: 12px; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.row + .group { margin-top: 12px; }
+.title { font-weight: 600; }
+.hint { color: var(--muted); font-size: 13px; }
+.group-label { color: var(--muted); font-size: 13px; margin: 12px 0 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 2px solid transparent; background: var(--chip); color: var(--text); border-radius: 12px; padding: 9px 14px; font: inherit; cursor: pointer; }
+.chip[aria-pressed="true"] { border-color: var(--accent); }
+.chip:disabled { opacity: .45; cursor: default; }
+.swatch { width: 40px; height: 40px; padding: 0; border-radius: 50%; border: 3px solid var(--chip); outline: 0; }
+.swatch[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--card) inset; }
+.switch { position: relative; width: 50px; height: 30px; flex: none; }
+.switch input { opacity: 0; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; z-index: 1; }
+.switch span { position: absolute; inset: 0; background: #b8bec9; border-radius: 30px; transition: .2s; }
+.switch span::after { content: ""; position: absolute; width: 24px; height: 24px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: .2s; }
+.switch input:checked + span { background: var(--accent); }
+.switch input:checked + span::after { transform: translateX(20px); }
+.switch input:disabled { cursor: default; }
+.switch input:disabled + span { opacity: .45; }
+input[type=text] { width: 100%; font: inherit; color: var(--text); background: var(--chip); border: 2px solid transparent; border-radius: 12px; padding: 11px 12px; }
+input[type=text]:focus { outline: 0; border-color: var(--accent); }
+input[type=text]:disabled { opacity: .45; }
+.preview-wrap { display: flex; justify-content: center; }
+.phone { position: relative; width: 216px; aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; background: linear-gradient(160deg, #3b4a5f, #1c2230 60%, #2b2438); }
+.phone::before { content: ""; position: absolute; left: 50%; top: 24%; width: 46%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: rgba(255,255,255,.12); }
+.phone::after { content: ""; position: absolute; left: 50%; top: 52%; width: 72%; height: 40%; transform: translateX(-50%); border-radius: 50% 50% 0 0; background: rgba(255,255,255,.09); }
+.cap { position: absolute; left: 0; right: 0; text-align: center; font-weight: 700; z-index: 2; padding: 0 8%; line-height: 1.18; }
+.cap span { display: inline-block; }
+.cap.klasik span { -webkit-text-stroke: 2.4px #000; paint-order: stroke fill; text-shadow: 0 1.5px 2px rgba(0,0,0,.6); }
+.cap.temiz span { text-shadow: 0 1.5px 5px rgba(0,0,0,.9); }
+.cap.plaka span { background: rgba(0,0,0,.68); padding: .12em .45em; border-radius: .35em; }
+.ttl { position: absolute; top: 9%; left: 0; right: 0; text-align: center; color: #fff; font-weight: 700; font-size: 15px; padding: 0 8%;
+  -webkit-text-stroke: 2.4px #000; paint-order: stroke fill; z-index: 2; word-break: break-word; }
+.soon { opacity: .6; }
+.badge { font-size: 11px; background: var(--chip); color: var(--muted); border-radius: 8px; padding: 2px 8px; margin-left: 6px; }
+.bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--bg) 28%); }
+.bar button { display: block; width: 100%; max-width: 520px; margin: 0 auto; border: 0; border-radius: 14px; padding: 15px; font: inherit; font-weight: 600; background: var(--accent); color: var(--accent-text); cursor: pointer; }
+pre { white-space: pre-wrap; background: var(--chip); border-radius: 12px; padding: 10px; font-size: 12px; display: none; }
+</style>
+</head>
+<body>
+<h1>Настройка монтажа</h1>
+
+<div class="card preview-wrap" aria-label="Предпросмотр">
+  <div class="phone" id="phone">
+    <div class="ttl" id="ttl" hidden></div>
+    <div class="cap klasik" id="cap"><span>Пример субтитров</span></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="row"><div><div class="title">Нарезка</div><div class="hint">Убрать длинные паузы</div></div>
+    <label class="switch"><input type="checkbox" id="nareska" checked><span></span></label></div>
+  <div class="row group soft"><div><div class="title">Умная нарезка <span class="badge">скоро</span></div><div class="hint">Паузы, повторы и оговорки</div></div>
+    <label class="switch"><input type="checkbox" disabled><span></span></label></div>
+</div>
+
+<div class="card">
+  <div class="row"><div><div class="title">Субтитры</div><div class="hint">Автоматически, речь распознаётся на устройстве сервиса</div></div>
+    <label class="switch"><input type="checkbox" id="altyazi" checked><span></span></label></div>
+  <div id="subopts">
+    <div class="group-label">Стиль</div>
+    <div class="chips" data-key="tarz">
+      <button class="chip" data-v="klasik" aria-pressed="true">Классика</button>
+      <button class="chip" data-v="temiz" aria-pressed="false">Чистый</button>
+      <button class="chip" data-v="plaka" aria-pressed="false">Плашка</button>
+    </div>
+    <div class="group-label">Цвет</div>
+    <div class="chips" data-key="renk">
+      <button class="chip swatch" data-v="beyaz" style="background:#ffffff" aria-label="Белый" aria-pressed="true"></button>
+      <button class="chip swatch" data-v="sari" style="background:#ffd400" aria-label="Жёлтый" aria-pressed="false"></button>
+      <button class="chip swatch" data-v="camgobegi" style="background:#00e5ff" aria-label="Голубой" aria-pressed="false"></button>
+      <button class="chip swatch" data-v="turuncu" style="background:#ff8c00" aria-label="Оранжевый" aria-pressed="false"></button>
+    </div>
+    <div class="group-label">Размер</div>
+    <div class="chips" data-key="boyut">
+      <button class="chip" data-v="kucuk" aria-pressed="false">Мелкий</button>
+      <button class="chip" data-v="orta" aria-pressed="true">Средний</button>
+      <button class="chip" data-v="buyuk" aria-pressed="false">Крупный</button>
+    </div>
+    <div class="group-label">Положение</div>
+    <div class="chips" data-key="konum">
+      <button class="chip" data-v="yuksek" aria-pressed="false">Выше</button>
+      <button class="chip" data-v="orta" aria-pressed="true">По центру-ниже</button>
+      <button class="chip" data-v="alt" aria-pressed="false">Низ</button>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="row"><div><div class="title">Заголовок</div><div class="hint">Первые секунды видео, до 60 знаков</div></div>
+    <label class="switch"><input type="checkbox" id="baslikAc"><span></span></label></div>
+  <div class="group"><input type="text" id="baslik" maxlength="60" placeholder="Текст заголовка" disabled></div>
+</div>
+
+<div class="card soon">
+  <div class="title">Скоро</div>
+  <div class="row group"><span>Эмодзи в субтитрах</span><label class="switch"><input type="checkbox" disabled><span></span></label></div>
+  <div class="row group"><span>Плашки и карточки</span><label class="switch"><input type="checkbox" disabled><span></span></label></div>
+  <div class="row group"><span>Движение камеры</span><label class="switch"><input type="checkbox" disabled><span></span></label></div>
+  <div class="row group"><span>Звуковые эффекты</span><label class="switch"><input type="checkbox" disabled><span></span></label></div>
+  <div class="row group"><span>Картинки по смыслу</span><label class="switch"><input type="checkbox" disabled><span></span></label></div>
+</div>
+
+<pre id="out"></pre>
+
+<div class="bar"><button id="done" type="button">Готово</button></div>
+
+<script>
+(function () {
+  var tg = window.Telegram && window.Telegram.WebApp;
+  var inTelegram = !!(tg && tg.initData);
+  if (tg) { try { tg.ready(); tg.expand(); } catch (e) {} }
+
+  var COLORS = { beyaz: "#ffffff", sari: "#ffd400", camgobegi: "#00e5ff", turuncu: "#ff8c00" };
+  var SIZES = { kucuk: 46, orta: 56, buyuk: 68 };            // px при ширине кадра 1080
+  var POS = { yuksek: 900, orta: 1180, alt: 1340 };           // верх текста, px при высоте кадра 1920
+  var state = { nareska: true, altyazi: true, tarz: "klasik", renk: "beyaz", boyut: "orta", konum: "orta", baslik: "" };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var phone = $("phone"), cap = $("cap"), ttl = $("ttl");
+
+  function render() {
+    var scale = phone.clientWidth / 1080;
+    cap.hidden = !state.altyazi;
+    cap.className = "cap " + state.tarz;
+    cap.style.top = (POS[state.konum] * scale) + "px";
+    cap.style.fontSize = (SIZES[state.boyut] * scale) + "px";
+    cap.style.color = COLORS[state.renk];
+    ttl.hidden = !(state.baslikAc && state.baslik.trim());
+    ttl.textContent = state.baslik.trim();
+    $("subopts").style.opacity = state.altyazi ? 1 : .4;
+    $("subopts").querySelectorAll("button").forEach(function (b) { b.disabled = !state.altyazi; });
+    document.querySelectorAll(".chips").forEach(function (g) {
+      g.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(state[g.dataset.key] === b.dataset.v)); });
+    });
+  }
+
+  document.querySelectorAll(".chips").forEach(function (g) {
+    g.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b || b.disabled) return;
+      state[g.dataset.key] = b.dataset.v; render();
+    });
+  });
+  $("nareska").addEventListener("change", function (e) { state.nareska = e.target.checked; });
+  $("altyazi").addEventListener("change", function (e) { state.altyazi = e.target.checked; render(); });
+  $("baslikAc").addEventListener("change", function (e) { state.baslikAc = e.target.checked; $("baslik").disabled = !e.target.checked; render(); });
+  $("baslik").addEventListener("input", function (e) { state.baslik = e.target.value; render(); });
+
+  function payload() {
+    return {
+      v: 1, nareska: state.nareska, altyazi: state.altyazi,
+      tarz: state.tarz, renk: state.renk, boyut: state.boyut, konum: state.konum,
+      baslik: state.baslikAc ? state.baslik.trim().slice(0, 60) : ""
+    };
+  }
+
+  function submit() {
+    var data = JSON.stringify(payload());
+    if (inTelegram) { tg.sendData(data); return; }        // закрывает мини-приложение; бот получает настройки
+    var out = $("out"); out.style.display = "block";       // вне Telegram — только показываем, что будет отправлено
+    out.textContent = "Открыто вне Telegram. Бот получил бы:\n" + data;
+  }
+  $("done").addEventListener("click", submit);
+  window.addEventListener("resize", render);
+  render();
+})();
+</script>
+</body>
+</html>
