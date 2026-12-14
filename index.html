@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ru">
+<html lang="tr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Настройка монтажа</title>
+<title>Montaj ayarları</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root {
@@ -59,72 +59,72 @@ pre { white-space: pre-wrap; background: var(--chip); border-radius: 12px; paddi
 </style>
 </head>
 <body>
-<h1>Настройка монтажа</h1>
+<h1>Montaj ayarları</h1>
 
-<div class="card preview-wrap" aria-label="Предпросмотр">
+<div class="card preview-wrap" aria-label="Önizleme">
   <div class="phone" id="phone">
     <div class="ttl" id="ttl" hidden></div>
-    <div class="cap klasik" id="cap"><span>Пример субтитров</span></div>
+    <div class="cap klasik" id="cap"><span>Örnek altyazı</span></div>
   </div>
 </div>
 
 <div class="card">
-  <div class="row"><div><div class="title">Нарезка</div><div class="hint">Убрать длинные паузы</div></div>
+  <div class="row"><div><div class="title">Kesme</div><div class="hint">Uzun duraklamaları kaldır</div></div>
     <label class="switch"><input type="checkbox" id="nareska" checked><span></span></label></div>
-  <div class="row group soft"><div><div class="title">Умная нарезка <span class="badge">скоро</span></div><div class="hint">Паузы, повторы и оговорки</div></div>
+  <div class="row group soft"><div><div class="title">Akıllı kesme <span class="badge">yakında</span></div><div class="hint">Duraklamalar, tekrarlar ve dil sürçmeleri</div></div>
     <label class="switch"><input type="checkbox" disabled><span></span></label></div>
 </div>
 
 <div class="card">
-  <div class="row"><div><div class="title">Субтитры</div><div class="hint">Автоматически, речь распознаётся на устройстве сервиса</div></div>
+  <div class="row"><div><div class="title">Altyazı</div><div class="hint">Otomatik, konuşma servis tarafında tanınır</div></div>
     <label class="switch"><input type="checkbox" id="altyazi" checked><span></span></label></div>
   <div id="subopts">
-    <div class="group-label">Стиль</div>
+    <div class="group-label">Stil</div>
     <div class="chips" data-key="tarz">
-      <button class="chip" data-v="klasik" aria-pressed="true">Классика</button>
-      <button class="chip" data-v="temiz" aria-pressed="false">Чистый</button>
-      <button class="chip" data-v="plaka" aria-pressed="false">Плашка</button>
+      <button class="chip" data-v="klasik" aria-pressed="true">Klasik</button>
+      <button class="chip" data-v="temiz" aria-pressed="false">Temiz</button>
+      <button class="chip" data-v="plaka" aria-pressed="false">Plaka</button>
     </div>
-    <div class="group-label">Цвет</div>
+    <div class="group-label">Renk</div>
     <div class="chips" data-key="renk">
-      <button class="chip swatch" data-v="beyaz" style="background:#ffffff" aria-label="Белый" aria-pressed="true"></button>
-      <button class="chip swatch" data-v="sari" style="background:#ffd400" aria-label="Жёлтый" aria-pressed="false"></button>
-      <button class="chip swatch" data-v="camgobegi" style="background:#00e5ff" aria-label="Голубой" aria-pressed="false"></button>
-      <button class="chip swatch" data-v="turuncu" style="background:#ff8c00" aria-label="Оранжевый" aria-pressed="false"></button>
+      <button class="chip swatch" data-v="beyaz" style="background:#ffffff" aria-label="Beyaz" aria-pressed="true"></button>
+      <button class="chip swatch" data-v="sari" style="background:#ffd400" aria-label="Sarı" aria-pressed="false"></button>
+      <button class="chip swatch" data-v="camgobegi" style="background:#00e5ff" aria-label="Camgöbeği" aria-pressed="false"></button>
+      <button class="chip swatch" data-v="turuncu" style="background:#ff8c00" aria-label="Turuncu" aria-pressed="false"></button>
     </div>
-    <div class="group-label">Размер</div>
+    <div class="group-label">Boyut</div>
     <div class="chips" data-key="boyut">
-      <button class="chip" data-v="kucuk" aria-pressed="false">Мелкий</button>
-      <button class="chip" data-v="orta" aria-pressed="true">Средний</button>
-      <button class="chip" data-v="buyuk" aria-pressed="false">Крупный</button>
+      <button class="chip" data-v="kucuk" aria-pressed="false">Küçük</button>
+      <button class="chip" data-v="orta" aria-pressed="true">Orta</button>
+      <button class="chip" data-v="buyuk" aria-pressed="false">Büyük</button>
     </div>
-    <div class="group-label">Положение</div>
+    <div class="group-label">Konum</div>
     <div class="chips" data-key="konum">
-      <button class="chip" data-v="yuksek" aria-pressed="false">Выше</button>
-      <button class="chip" data-v="orta" aria-pressed="true">По центру-ниже</button>
-      <button class="chip" data-v="alt" aria-pressed="false">Низ</button>
+      <button class="chip" data-v="yuksek" aria-pressed="false">Yüksek</button>
+      <button class="chip" data-v="orta" aria-pressed="true">Orta-alt</button>
+      <button class="chip" data-v="alt" aria-pressed="false">Alt</button>
     </div>
   </div>
 </div>
 
 <div class="card">
-  <div class="row"><div><div class="title">Заголовок</div><div class="hint">Первые секунды видео, до 60 знаков</div></div>
+  <div class="row"><div><div class="title">Başlık</div><div class="hint">Videonun ilk saniyeleri, en fazla 60 karakter</div></div>
     <label class="switch"><input type="checkbox" id="baslikAc"><span></span></label></div>
-  <div class="group"><input type="text" id="baslik" maxlength="60" placeholder="Текст заголовка" disabled></div>
+  <div class="group"><input type="text" id="baslik" maxlength="60" placeholder="Başlık metni" disabled></div>
 </div>
 
 <div class="card soon">
-  <div class="title">Скоро</div>
-  <div class="row group"><span>Эмодзи в субтитрах</span><label class="switch"><input type="checkbox" disabled><span></span></label></div>
-  <div class="row group"><span>Плашки и карточки</span><label class="switch"><input type="checkbox" disabled><span></span></label></div>
-  <div class="row group"><span>Движение камеры</span><label class="switch"><input type="checkbox" disabled><span></span></label></div>
-  <div class="row group"><span>Звуковые эффекты</span><label class="switch"><input type="checkbox" disabled><span></span></label></div>
-  <div class="row group"><span>Картинки по смыслу</span><label class="switch"><input type="checkbox" disabled><span></span></label></div>
+  <div class="title">Yakında</div>
+  <div class="row group"><span>Altyazıda emoji</span><label class="switch"><input type="checkbox" disabled><span></span></label></div>
+  <div class="row group"><span>Plakalar ve kartlar</span><label class="switch"><input type="checkbox" disabled><span></span></label></div>
+  <div class="row group"><span>Kamera hareketi</span><label class="switch"><input type="checkbox" disabled><span></span></label></div>
+  <div class="row group"><span>Ses efektleri</span><label class="switch"><input type="checkbox" disabled><span></span></label></div>
+  <div class="row group"><span>Anlama göre görseller</span><label class="switch"><input type="checkbox" disabled><span></span></label></div>
 </div>
 
 <pre id="out"></pre>
 
-<div class="bar"><button id="done" type="button">Готово</button></div>
+<div class="bar"><button id="done" type="button">Tamam</button></div>
 
 <script>
 (function () {
@@ -179,7 +179,7 @@ pre { white-space: pre-wrap; background: var(--chip); border-radius: 12px; paddi
     var data = JSON.stringify(payload());
     if (inTelegram) { tg.sendData(data); return; }        // закрывает мини-приложение; бот получает настройки
     var out = $("out"); out.style.display = "block";       // вне Telegram — только показываем, что будет отправлено
-    out.textContent = "Открыто вне Telegram. Бот получил бы:\n" + data;
+    out.textContent = "Telegram dışında açıldı. Bot şunu alırdı:\n" + data;
   }
   $("done").addEventListener("click", submit);
   window.addEventListener("resize", render);
