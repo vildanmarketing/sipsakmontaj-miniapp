@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Montaj ayarları</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
@@ -14,8 +14,9 @@
   :root { --bg: #0f1115; --card: #1a1d23; --text: #f3f4f6; --muted: #9aa1ad; --line: #2a2e36; --accent: #4f8cff; --chip: #262a32; }
 }
 * { box-sizing: border-box; }
+html, body { overflow-x: hidden; overscroll-behavior-x: none; touch-action: pan-y; width: 100%; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.4 -apple-system, "SF Pro Text", system-ui, sans-serif;
-  padding: 16px 16px 96px; max-width: 520px; margin-inline: auto; }
+  padding: 16px 16px 96px; max-width: 520px; margin-inline: auto; position: relative; }
 h1 { font-size: 20px; margin: 4px 0 14px; }
 .card { background: var(--card); border-radius: 16px; padding: 14px 16px; margin-bottom: 12px; }
 .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -48,6 +49,9 @@ input[type=text]:disabled { opacity: .45; }
 .cap span { display: inline-block; }
 .cap.klasik span { -webkit-text-stroke: 2.4px #000; paint-order: stroke fill; text-shadow: 0 1.5px 2px rgba(0,0,0,.6); }
 .cap.temiz span { text-shadow: 0 1.5px 5px rgba(0,0,0,.9); }
+.cap.dark.klasik span { -webkit-text-stroke-color: #fff; text-shadow: 0 1.5px 2px rgba(0,0,0,.6); }
+.cap.dark.temiz span { text-shadow: 0 0 5px rgba(255,255,255,.95); }
+.cap.dark.plaka span { background: rgba(255,255,255,.85); }
 .cap.plaka span { background: rgba(0,0,0,.68); padding: .12em .45em; border-radius: .35em; }
 .ttl { position: absolute; top: 9%; left: 0; right: 0; text-align: center; color: #fff; font-weight: 700; font-size: 15px; padding: 0 8%;
   -webkit-text-stroke: 2.4px #000; paint-order: stroke fill; z-index: 2; word-break: break-word; }
@@ -85,12 +89,19 @@ pre { white-space: pre-wrap; background: var(--chip); border-radius: 12px; paddi
       <button class="chip" data-v="temiz" aria-pressed="false">Temiz</button>
       <button class="chip" data-v="plaka" aria-pressed="false">Plaka</button>
     </div>
+    <div class="group-label">Yazı tipi</div>
+    <div class="chips" data-key="font">
+      <button class="chip" data-v="kalin" aria-pressed="true" style="font-weight:800">Kalın</button>
+      <button class="chip" data-v="ince" aria-pressed="false" style="font-weight:300">İnce</button>
+      <button class="chip" data-v="el" aria-pressed="false" style="font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive">El yazısı</button>
+    </div>
     <div class="group-label">Renk</div>
     <div class="chips" data-key="renk">
       <button class="chip swatch" data-v="beyaz" style="background:#ffffff" aria-label="Beyaz" aria-pressed="true"></button>
-      <button class="chip swatch" data-v="sari" style="background:#ffd400" aria-label="Sarı" aria-pressed="false"></button>
-      <button class="chip swatch" data-v="camgobegi" style="background:#00e5ff" aria-label="Camgöbeği" aria-pressed="false"></button>
-      <button class="chip swatch" data-v="turuncu" style="background:#ff8c00" aria-label="Turuncu" aria-pressed="false"></button>
+      <button class="chip swatch" data-v="siyah" style="background:#000000" aria-label="Siyah" aria-pressed="false"></button>
+      <button class="chip swatch" data-v="kirmizi" style="background:#d61f2c" aria-label="Kırmızı" aria-pressed="false"></button>
+      <button class="chip swatch" data-v="lacivert" style="background:#10246e" aria-label="Lacivert" aria-pressed="false"></button>
+      <button class="chip swatch" data-v="krem" style="background:#f5e8cd" aria-label="Krem" aria-pressed="false"></button>
     </div>
     <div class="group-label">Boyut</div>
     <div class="chips" data-key="boyut">
@@ -132,10 +143,12 @@ pre { white-space: pre-wrap; background: var(--chip); border-radius: 12px; paddi
   var inTelegram = !!(tg && tg.initData);
   if (tg) { try { tg.ready(); tg.expand(); } catch (e) {} }
 
-  var COLORS = { beyaz: "#ffffff", sari: "#ffd400", camgobegi: "#00e5ff", turuncu: "#ff8c00" };
+  var COLORS = { beyaz: "#ffffff", siyah: "#000000", kirmizi: "#d61f2c", lacivert: "#10246e", krem: "#f5e8cd" };
+  var FONTS = { kalin: "inherit", ince: "'Helvetica Neue', -apple-system, system-ui, sans-serif", el: "'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive" };
+  var DARK = { siyah: 1, kirmizi: 1, lacivert: 1 };
   var SIZES = { kucuk: 46, orta: 56, buyuk: 68 };            // px при ширине кадра 1080
   var POS = { yuksek: 900, orta: 1180, alt: 1340 };           // верх текста, px при высоте кадра 1920
-  var state = { nareska: true, altyazi: true, tarz: "klasik", renk: "beyaz", boyut: "orta", konum: "orta", baslik: "" };
+  var state = { nareska: true, altyazi: true, tarz: "klasik", renk: "beyaz", boyut: "orta", konum: "orta", font: "kalin", baslik: "" };
 
   var $ = function (id) { return document.getElementById(id); };
   var phone = $("phone"), cap = $("cap"), ttl = $("ttl");
@@ -143,10 +156,11 @@ pre { white-space: pre-wrap; background: var(--chip); border-radius: 12px; paddi
   function render() {
     var scale = phone.clientWidth / 1080;
     cap.hidden = !state.altyazi;
-    cap.className = "cap " + state.tarz;
+    cap.className = "cap " + state.tarz + (DARK[state.renk] ? " dark" : "");
     cap.style.top = (POS[state.konum] * scale) + "px";
     cap.style.fontSize = (SIZES[state.boyut] * scale) + "px";
     cap.style.color = COLORS[state.renk];
+    cap.style.fontFamily = FONTS[state.font]; cap.style.fontWeight = state.font === "ince" ? 300 : (state.font === "el" ? 700 : 700);
     ttl.hidden = !(state.baslikAc && state.baslik.trim());
     ttl.textContent = state.baslik.trim();
     $("subopts").style.opacity = state.altyazi ? 1 : .4;
@@ -170,7 +184,7 @@ pre { white-space: pre-wrap; background: var(--chip); border-radius: 12px; paddi
   function payload() {
     return {
       v: 1, nareska: state.nareska, altyazi: state.altyazi,
-      tarz: state.tarz, renk: state.renk, boyut: state.boyut, konum: state.konum,
+      tarz: state.tarz, renk: state.renk, boyut: state.boyut, konum: state.konum, font: state.font,
       baslik: state.baslikAc ? state.baslik.trim().slice(0, 60) : ""
     };
   }
