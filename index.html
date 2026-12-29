@@ -140,7 +140,7 @@ pre { white-space: pre-wrap; background: var(--chip); border-radius: 12px; paddi
 <script>
 (function () {
   var tg = window.Telegram && window.Telegram.WebApp;
-  var inTelegram = !!(tg && tg.initData);
+  var inTelegram = !!(tg && tg.platform && tg.platform !== "unknown"); // klavye düğmesinden açılınca initData boş gelir
   if (tg) { try { tg.ready(); tg.expand(); } catch (e) {} }
 
   var COLORS = { beyaz: "#ffffff", siyah: "#000000", kirmizi: "#d61f2c", lacivert: "#10246e", krem: "#f5e8cd" };
